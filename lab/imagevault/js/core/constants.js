@@ -1,0 +1,22 @@
+// ImageVault V1 protocol constants — must match mac-encoder/imagevault/constants.py.
+export const MAGIC = new Uint8Array([0x49, 0x56, 0x4c, 0x54, 0x4c, 0x53, 0x42, 0x31]); // "IVLTLSB1"
+export const VERSION = 1;
+export const HEADER_LENGTH = 64;
+export const HEADER_CHANNELS = 256;
+export const FLAG_ENCRYPTED = 0x01;
+export const KDF_ITERATIONS = 600000;
+export const SALT_LENGTH = 16;
+export const NONCE_LENGTH = 12;
+export const TAG_LENGTH = 16;
+export const PACKET_FIXED_LENGTH = 42;
+export const MIN_NAME_BYTES = 1;
+export const MAX_NAME_BYTES = 255;
+export const MIB = 1024 * 1024;
+export const MAX_ZIP_BYTES = 8 * MIB;
+export const MAX_PLAIN_PAYLOAD = PACKET_FIXED_LENGTH + MAX_NAME_BYTES + MAX_ZIP_BYTES;
+export const MAX_ENCRYPTED_PAYLOAD = MAX_PLAIN_PAYLOAD + TAG_LENGTH;
+export const MIN_PLAIN_PAYLOAD = PACKET_FIXED_LENGTH + MIN_NAME_BYTES;
+export const MIN_ENCRYPTED_PAYLOAD = MIN_PLAIN_PAYLOAD + TAG_LENGTH;
+export const MAX_PIXELS = 30000000;
+export const MAX_PNG_FILE_BYTES = 150 * MIB;
+export const DEFAULT_ZIP_NAME = 'archive.zip';

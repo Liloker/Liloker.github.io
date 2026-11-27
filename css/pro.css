@@ -1,0 +1,107 @@
+/* ==========================================================================
+   正式风格（/pro/）的"皮肤"：在 Butterfly 版式上换成奶油白 + 宋体的杂志感。
+   只在正式版加载（由 scripts/pro-build.js 注入），二次元版不受影响。
+   ========================================================================== */
+:root {
+  --pro-paper: #f4efe4;
+  --pro-card: #fbf8f1;
+  --pro-ink: #1f1a14;
+  --pro-body: #3a332a;
+  --pro-muted: #6f675a;
+  --pro-line: #cfc6b4;
+  --pro-accent: #2e6b4f;
+  --pro-serif: "Noto Serif SC", "Songti SC", "Source Han Serif SC", "Noto Serif CJK SC", "STSong", "SimSun", Georgia, serif;
+  --pro-sans: -apple-system, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+}
+[data-theme='dark'] {
+  --pro-paper: #16130f;
+  --pro-card: #1e1a15;
+  --pro-ink: #ece2cf;
+  --pro-body: #cfc5b3;
+  --pro-muted: #9a907f;
+  --pro-line: #3a3329;
+  --pro-accent: #8fc3a6;
+}
+
+body, #web_bg { background: var(--pro-paper) !important; }
+body { font-family: var(--pro-serif); color: var(--pro-body); letter-spacing: 0.01em; }
+h1, h2, h3, h4, h5, h6, #site-title, #site-subtitle, .site-name, .article-title, .post-title, .card-info-avatar .author-info-name { font-family: var(--pro-serif) !important; }
+
+/* ---------- 顶部导航 ---------- */
+#nav { background: transparent !important; box-shadow: none !important; }
+#nav a, #nav .site-name, #nav #toggle-menu, #nav #search-button { color: var(--pro-ink) !important; text-shadow: none !important; }
+#nav .site-name { font-weight: 500; letter-spacing: 0.08em; }
+#nav .menus_items .menus_item > a { font-size: 0.95em; letter-spacing: 0.06em; }
+#nav .menus_items .menus_item > a::after { background: var(--pro-accent) !important; height: 2px !important; }
+#page-header.nav-fixed #nav { background: color-mix(in srgb, var(--pro-paper) 92%, transparent) !important; border-bottom: 1px solid var(--pro-line); backdrop-filter: blur(8px); }
+
+/* ---------- 页头：不用图，做成刊头 ---------- */
+#page-header { background: var(--pro-paper) !important; }
+#page-header::before { display: none !important; }
+#page-header.full_page { height: 46vh !important; min-height: 360px; }
+#page-header #site-info { top: 46% !important; text-align: left !important; padding: 0 max(6vw, 24px) !important; }
+#page-header #site-title {
+  color: var(--pro-ink) !important; text-shadow: none !important;
+  font-size: clamp(2.6rem, 8vw, 6rem) !important; font-weight: 500 !important; letter-spacing: 0.06em; line-height: 1.15 !important;
+  padding-bottom: 0.28em; margin-bottom: 0.32em !important; border-bottom: 1px solid var(--pro-ink);
+}
+#page-header #site-subtitle { color: var(--pro-body) !important; text-shadow: none !important; font-size: clamp(1rem, 1.6vw, 1.25rem) !important; letter-spacing: 0.08em; }
+#page-header #site_social_icons, #page-header #scroll-down { display: none !important; }
+#page-header.not-home-page { height: auto !important; min-height: 0 !important; padding: 110px 0 36px; border-bottom: 1px solid var(--pro-line); }
+#page-header.not-home-page #page-site-info { position: static !important; padding: 0 max(6vw, 24px) !important; text-align: left !important; }
+#page-header #page-site-info #site-title { font-size: clamp(1.8rem, 4.4vw, 3rem) !important; border: 0; padding: 0; margin: 0 !important; letter-spacing: 0.04em; }
+#page-header.post-bg { height: auto !important; min-height: 0 !important; padding: 120px 0 40px; border-bottom: 1px solid var(--pro-line); }
+#page-header.post-bg #post-info { position: static !important; padding: 0 max(6vw, 24px) !important; text-align: left !important; max-width: 1100px; margin: 0 auto; }
+#page-header.post-bg #post-info .post-title { color: var(--pro-ink) !important; text-shadow: none !important; font-weight: 500 !important; font-size: clamp(1.7rem, 4vw, 2.8rem) !important; line-height: 1.35 !important; letter-spacing: 0.03em; -webkit-line-clamp: unset !important; }
+#page-header.post-bg #post-info #post-meta, #page-header.post-bg #post-info #post-meta a { color: var(--pro-muted) !important; text-shadow: none !important; font-family: var(--pro-sans); font-size: 0.85rem; }
+
+/* ---------- 卡片：去阴影和圆角，改成细线 ---------- */
+#recent-posts .recent-post-item, #aside-content .card-widget, .layout > div:first-child:not(.nc), #pagination .pagination-related, .layout #page, .layout #archive, .layout #tag, .layout #category, .layout #post {
+  background: var(--pro-card) !important; box-shadow: none !important; border: 1px solid var(--pro-line) !important; border-radius: 2px !important;
+}
+#recent-posts .recent-post-item:hover { box-shadow: none !important; border-color: var(--pro-ink) !important; }
+#recent-posts .recent-post-item .post_cover img, #aside-content .aside-list .thumbnail img, .article-sort-item-img img, .pagination-related img, .relatedPosts img { border-radius: 0 !important; }
+#recent-posts .recent-post-item .post_cover img.post-bg:hover, #recent-posts .recent-post-item:hover .post_cover img { transform: none !important; }
+#recent-posts .recent-post-info .article-title { color: var(--pro-ink) !important; font-weight: 500 !important; font-size: 1.5em !important; letter-spacing: 0.02em; line-height: 1.45 !important; }
+#recent-posts .recent-post-info .article-title:hover { color: var(--pro-accent) !important; }
+#recent-posts .recent-post-info .article-meta-wrap, #recent-posts .recent-post-info .article-meta-wrap a { color: var(--pro-muted) !important; font-family: var(--pro-sans); font-size: 0.82em; }
+#recent-posts .recent-post-info .content { color: var(--pro-body); line-height: 1.9; }
+
+/* ---------- 侧边栏 ---------- */
+#aside-content .card-widget .item-headline { font-family: var(--pro-serif); font-weight: 500; letter-spacing: 0.1em; color: var(--pro-ink); padding-bottom: 8px; border-bottom: 1px solid var(--pro-line); margin-bottom: 10px; }
+#aside-content .card-info .avatar-img { border-radius: 0 !important; width: 84px !important; height: 84px !important; }
+#aside-content .card-info .avatar-img img { border-radius: 0 !important; }
+#aside-content .card-info #card-info-btn { background: var(--pro-ink) !important; color: var(--pro-paper) !important; border-radius: 0 !important; letter-spacing: 0.1em; }
+#aside-content .card-info #card-info-btn:hover { background: var(--pro-accent) !important; }
+#aside-content .card-tag-cloud a { color: var(--pro-body) !important; font-size: 0.9em !important; }
+#aside-content a:hover { color: var(--pro-accent) !important; }
+
+/* ---------- 正文 ---------- */
+#article-container { font-family: var(--pro-serif); color: var(--pro-body); font-size: 1.06rem; line-height: 2; }
+#article-container h1, #article-container h2, #article-container h3, #article-container h4 { color: var(--pro-ink); font-weight: 500 !important; letter-spacing: 0.03em; }
+#article-container h2 { border-bottom: 1px solid var(--pro-line); padding-bottom: 0.4em; margin-top: 2.2em; }
+#article-container h1::before, #article-container h2::before, #article-container h3::before, #article-container h4::before, #article-container h5::before, #article-container h6::before { display: none !important; }
+#article-container h1, #article-container h2, #article-container h3, #article-container h4, #article-container h5, #article-container h6 { padding-left: 0 !important; }
+#article-container img { border-radius: 2px !important; border: 1px solid var(--pro-line); }
+#article-container blockquote { border-radius: 0; }
+#article-container code, #article-container pre, #article-container figure.highlight { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; border-radius: 2px !important; }
+#article-container strong { color: var(--pro-ink); }
+
+/* ---------- 归档 / 分类 / 标签 ---------- */
+.article-sort-title, .category-lists .category-title, .tag-cloud-title, .page-title { font-family: var(--pro-serif); font-weight: 500 !important; color: var(--pro-ink); letter-spacing: 0.06em; }
+.article-sort-item-title { font-family: var(--pro-serif); color: var(--pro-ink) !important; }
+.article-sort-item::before, .article-sort-title::before { border-color: var(--pro-accent) !important; }
+.article-sort-item-time { font-family: var(--pro-sans); }
+
+/* ---------- 分页、页脚、右下角按钮 ---------- */
+#pagination .page-number, #pagination .extend { border-radius: 0 !important; box-shadow: none !important; border: 1px solid var(--pro-line); background: var(--pro-card) !important; }
+#pagination .page-number.current { background: var(--pro-ink) !important; color: var(--pro-paper) !important; border-color: var(--pro-ink); }
+#footer { background: var(--pro-paper) !important; border-top: 1px solid var(--pro-ink); }
+#footer::before { display: none !important; }
+#footer-wrap, #footer-wrap a { color: var(--pro-muted) !important; font-family: var(--pro-sans); font-size: 0.85rem; }
+#rightside > div > button, #rightside > div > a { border-radius: 0 !important; background: var(--pro-ink) !important; color: var(--pro-paper) !important; }
+
+@media (max-width: 768px) {
+  #page-header.full_page { height: 48vh !important; min-height: 340px; }
+  #recent-posts .recent-post-info .article-title { font-size: 1.25em !important; }
+}

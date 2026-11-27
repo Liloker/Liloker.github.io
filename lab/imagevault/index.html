@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'self'; manifest-src 'self'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F5F7FA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F2747" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="读取图片">
+<meta name="format-detection" content="telephone=no">
+<meta name="description" content="读取 PNG 图片中的文件包。本地处理，不需要联网。">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/app.css">
+<title>图片文件工具</title>
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<header class="bar">
+  <span class="wordmark">图片文件工具</span>
+  <span class="net" id="net-status" data-state="pending" role="status">正在准备离线缓存</span>
+</header>
+
+<main>
+  <section class="intro" aria-labelledby="title">
+    <h1 id="title">读取图片</h1>
+    <p class="lede">选择 PNG 原文件，输入保护口令，还原文件。本地处理，不需要联网，不上传。</p>
+  </section>
+
+  <div class="notice notice--error" id="env-warning" role="alert" hidden></div>
+
+  <ol class="steps">
+    <li class="step" id="step-pick" data-state="active" aria-labelledby="h-pick">
+      <h2 id="h-pick"><span class="num" aria-hidden="true">1</span>选择 PNG</h2>
+      <div class="step-body" id="body-pick">
+        <label class="btn btn--primary file-btn" id="file-label">
+          <input type="file" id="file-input" class="visually-hidden" accept=".png,image/png">
+          <span>选择 PNG</span>
+        </label>
+        <p class="hint">请在“文件”App 中选取通过隔空投送收到的原图。从“照片”选择或经微信转发的图片已被重新压缩，无法读取。</p>
+        <dl class="facts" id="png-facts" hidden></dl>
+      </div>
+    </li>
+
+    <li class="step" id="step-unlock" data-state="pending" aria-labelledby="h-unlock">
+      <h2 id="h-unlock"><span class="num" aria-hidden="true">2</span>保护口令</h2>
+      <div class="step-body" id="body-unlock" hidden>
+        <div class="field" id="pw-field">
+          <label for="password">保护口令</label>
+          <div class="pw-row">
+            <input id="password" type="password" autocomplete="off" autocapitalize="off" autocorrect="off"
+                   spellcheck="false" enterkeyhint="go" placeholder="制作图片时设置的口令">
+            <button type="button" id="toggle-pw" class="btn btn--quiet" aria-pressed="false" aria-controls="password">显示</button>
+          </div>
+        </div>
+        <p class="notice notice--warn" id="plain-note" hidden>这张旧版图片没有设置口令。</p>
+        <button type="button" id="decrypt-btn" class="btn btn--primary">还原文件</button>
+      </div>
+    </li>
+
+    <li class="step" id="step-save" data-state="pending" aria-labelledby="h-save">
+      <h2 id="h-save"><span class="num" aria-hidden="true">3</span>保存 ZIP</h2>
+      <div class="step-body" id="body-save" hidden>
+        <p class="result-name" id="result-name"></p>
+        <p class="result-meta" id="result-meta"></p>
+        <p class="verified"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>校验一致，与原文件完全相同</p>
+        <div class="actions">
+          <button type="button" id="share-btn" class="btn btn--primary">存储到“文件”</button>
+          <button type="button" id="download-btn" class="btn">下载 ZIP</button>
+        </div>
+        <p class="hint">本工具不会解压，也不会打开压缩包里的任何内容。</p>
+        <p class="timing" id="timing"></p>
+        <button type="button" id="next-btn" class="btn btn--quiet btn--left">清除结果，处理下一张</button>
+      </div>
+    </li>
+  </ol>
+
+  <div class="progress" id="progress" hidden>
+    <div class="progress-head">
+      <span id="progress-label" aria-live="polite">读取并校验 PNG</span>
+      <button type="button" id="cancel-btn" class="btn btn--quiet">取消</button>
+    </div>
+    <div class="track"><div class="fill" id="progress-fill"></div></div>
+  </div>
+
+  <div class="notice notice--error" id="error" role="alert" hidden>
+    <p class="err-title" id="error-title"></p>
+    <p class="err-help" id="error-help"></p>
+    <p class="err-code" id="error-code"></p>
+  </div>
+
+  <details class="install" id="install-help">
+    <summary>添加到主屏幕，飞行模式下也能用</summary>
+    <ol>
+      <li>用 Safari 打开本页，等右上角显示“离线可用”。</li>
+      <li>点按底部的分享按钮，选择“添加到主屏幕”。</li>
+      <li>以后从主屏幕图标打开即可，不需要网络。</li>
+    </ol>
+  </details>
+</main>
+
+<footer class="foot">
+  <p>本页禁止了所有网络请求，不保存口令、图片或还原结果。</p>
+  <p>ImageVault 2.0.0 · 可读取 V1 / V2 图片</p>
+</footer>
+</body>
+</html>
